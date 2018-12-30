@@ -35,6 +35,8 @@ static void Main(string[] args)
 }
 ```
 
+Run command line
+
 ```shell
 dotnet myapp --port 2551
 ```
