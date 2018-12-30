@@ -34,3 +34,7 @@ static void Main(string[] args)
    Console.WriteLine($"Parsed port is {result.Result.Port}");
 }
 ```
+
+```shell
+dotnet myapp --port 2551
+```
