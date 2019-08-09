@@ -7,7 +7,7 @@ See the quick start wiki page.
 
 ## What does CommandLineParser.Core support
 
-* Configuration can be done by attributes and/or fluent api. 
+* [Configure options using attributes and/or Fluent API](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Configuration)
 * [Commands with their own options](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Commands)
 * Nested commands
 * [Support for any DI/IoC container](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection)
@@ -19,4 +19,4 @@ See the quick start wiki page.
 * Int
 * Enum
 * String
-* [Custom resolvers](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Use-custom-model-datatype)
+* [Custom Types](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Use-custom-model-datatype)
