@@ -7,7 +7,8 @@ using MatthiWare.CommandLine.Abstractions;
 
 public class CustomResolver : IContainerResolver
 {
-   private readonly IContainer _container;
+    /// IContainer respresents an 3rd party DI Container type.  
+    private readonly IContainer _container;
 
     public CustomResolver(IContainer container)
     {
@@ -16,6 +17,7 @@ public class CustomResolver : IContainerResolver
 
     public T Resolve<T>()
     {
+        // Resolve the type using a given 3rd party DI Container.
         return _container.Resolve<T>();
     }
 }
@@ -25,12 +27,12 @@ Now you can use it as following
 
 ``` csharp
 
-private readonly IContainer _container;
-
 public static void Main(string[] args)
 {
-    var parser = new CommandLineParser<OptionModel>(new CustomResolver(_container));
+    // Pass the custom resolver using the constructor into the parser
+    var parser = new CommandLineParser<OptionModel>(new CustomResolver(new SomeDIContainer()));
 
+    // Use the parser as normal.. 
     var result = parser.Parse(args);
 }
 
