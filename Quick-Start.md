@@ -9,12 +9,12 @@ PM> Install-Package MatthiWare.CommandLineParser
 Now you can setup the command line parser. 
 
 ``` csharp
-static void Main(string[] args)
+static int Main(string[] args)
 {
    // create the parser
    var parser = new CommandLineParser<ServerOptions>();
    
-   // configure the options using the fluent api
+   // configure the options using the Fluent API (can also be done using attributes)
    parser.Configure(options => options.Port)
       .Name("p", "port")
       .Description("The port of the server")
@@ -24,6 +24,8 @@ static void Main(string[] args)
    var result = parser.Parse(args);
 
    // check for parsing errors
+   // By default errors and correct usage will be printed to the console
+   // No need to print the errors ourselves 
    if (result.HasErrors)
    {
       Console.ReadKey();
@@ -31,7 +33,7 @@ static void Main(string[] args)
       return -1;
    }
 
-   Console.WriteLine($"Parsed port is {result.Result.Port}");
+   Console.WriteLine($"Parsed port is {result.Result.Port}!");
 }
 ```
 
