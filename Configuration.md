@@ -19,7 +19,7 @@ static int Main(string[] args)
         .Name("p", "port")
         .Default(8080);
 
-    var parseResult = parser.Parse(args);
+    var result = parser.Parse(args);
 
     if (result.HasErrors)
     {
@@ -56,7 +56,7 @@ static int Main(string[] args)
 {
     var parser = new CommandLineParser<OptionsModel>();
 
-    var parseResult = parser.Parse(args);
+    var result = parser.Parse(args);
 
     if (result.HasErrors)
     {
