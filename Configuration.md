@@ -86,6 +86,16 @@ public class OptionsModel
 }
 ```
 
+### Usage
+```
+Input:
+> Example.exe -m "My Message" -p 1234
+
+Output:
+Message: My Message
+Port: 1234
+```
+
 ### Note
 
 Fluent API will overwrite attributes. 
