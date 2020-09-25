@@ -2,8 +2,10 @@
 
 If you have a custom datatype, you can create your own resolver for that. 
 
+**NOTE:** _If your custom datatype contains the Parse and/or TryParse pattern, you don't need to implement your own resolver._
+
 ``` csharp
-internal class CustomResolver : ArgumentResolver<CustomType>
+internal class CustomResolver : BaseArgumentResolver<CustomType>
 {
     public override bool CanResolve(ArgumentModel model) => true;
 
@@ -12,14 +14,17 @@ internal class CustomResolver : ArgumentResolver<CustomType>
 }
 ```
 
-Now we can register the new resolver.
+Now we can register the new resolver using [Dependency Injection](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection).
 
 ``` csharp
 static void Main(string[] args)
 {
-    var parser = new CommandLineParser<Options>();
+    var services = new ServiceCollection();
 
-    parser.ArgumentResolverFactory.Register<CustomType, CustomResolver>();
+    // add custom type resolver
+    services.AddScoped<IArgumentResolver<CustomType>, CustomResolver>();
+
+    var parser = new CommandLineParser<Options>(services);
 
     // further configuration and parsing..
 }
