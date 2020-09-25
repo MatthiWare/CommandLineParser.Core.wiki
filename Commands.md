@@ -112,7 +112,7 @@ static int Main(string[] args)
 }
 ```
 
-**Note:** If you want to inject dependencies using the constructor you will need to setup a custom `IContainerResolver`. See [Dependency Injection Wiki](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection) for more. 
+**Note:** If you want to inject dependencies using the constructor you will need to see [Dependency Injection Wiki](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection) for more. 
 
 ## Add a command using the model
 
@@ -156,3 +156,18 @@ static int Main(string[] args)
 ```
 
 **Note:** This way you can create a tree structure of commands with subcommands. 
+
+## Discover commands
+
+This will load all of the commands from the given assemblies that inherit from `MatthiWare.CommandLine.Abstractions.Command.Command` class.
+
+``` csharp
+static int Main(string[] args)
+{
+   var parser = new CommandLineParser<Options>();
+
+   parser.DiscoverCommands(Assembly.GetExecutingAssembly());
+   
+   // further configuration..
+}
+```
