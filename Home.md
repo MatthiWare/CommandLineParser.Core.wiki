@@ -10,6 +10,7 @@ See the quick start wiki page.
 * [Configure options using attributes and/or Fluent API](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Configuration)
 * [Commands with their own options](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Commands)
 * Nested commands
+* Command discovery
 * [Support for any DI/IoC container](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection)
 * [FluentValidation Extension](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Add-FluentValidation-to-validate-the-parsed-options)
 
@@ -20,5 +21,5 @@ See the quick start wiki page.
 * Int
 * Enum
 * String
-* Any type that has a string constructor (Not in the current release)
+* Any type that has a string constructor or contains the correct TryParse/Parse pattern methods. 
 * [Custom Types](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Use-custom-model-datatype)
