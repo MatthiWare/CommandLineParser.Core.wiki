@@ -10,7 +10,8 @@ See the quick start wiki page.
 * [Configure options using attributes and/or Fluent API](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Configuration)
 * [Commands with their own options](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Commands)
 * Nested commands
-* Command discovery
+* [Command Discovery](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Command-Discovery)
+* [Option Clustering](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Option-Clustering)
 * [Support for any DI/IoC container](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Dependency-Injection)
 * [FluentValidation Extension](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Add-FluentValidation-to-validate-the-parsed-options)
 
