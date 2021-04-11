@@ -16,10 +16,6 @@ See the quick start wiki page.
 
 ### Support for the following option types
 
-* Bool
-* Double
-* Int
-* Enum
-* String
+* All common CLR types
 * Any type that has a string constructor or contains the correct TryParse/Parse pattern methods. 
 * [Custom Types](https://github.com/MatthiWare/CommandLineParser.Core/wiki/Use-custom-model-datatype)
