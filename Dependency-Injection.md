@@ -12,12 +12,24 @@ You can inject services in your own `Command`'s constructor.
 
 public static void Main(string[] args)
 {
+    var options = new CommandLineParserOptions
+    {
+        AppName = "CLI.Tutorial",
+    };
+
     var services = new ServiceCollection();
 
     // register our own service that will be injected
     services.AddScoped<ICustomInjectedService, CustomInjectedService>();
 
-    var parser = new CommandLineParser<OptionModel>(services);
+    // register the command line parser
+    services.AddCommandLineParser<OptionModel>(options);
+
+    // Build service provider
+    var provider = services.BuildServiceProvider();
+
+    // Resolve parser
+    var parser = provider.GetRequiredService<ICommandLineParser<OptionModel>>()
 
     // Register the command
     parser.RegisterCommand<StartServerCommand>()
